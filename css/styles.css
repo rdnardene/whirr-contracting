@@ -438,7 +438,7 @@ h1, h2, h3 { margin: 0; }
   display: grid;
   grid-template-columns: 205px 1fr;
   align-items: stretch;
-  height: 200px;
+  min-height: 200px;
   overflow: visible;
   position: relative;
   margin-bottom: 7%;
@@ -471,7 +471,7 @@ h1, h2, h3 { margin: 0; }
 }
 
 .reason-card__body {
-  padding: 16px 28px 0;
+  padding: 16px 28px 16px;
   display: flex;
   flex-direction: column;
   gap: 92px;
@@ -727,7 +727,7 @@ position: absolute;
 @media (max-width: 1024px) {
   .hero { padding: 80px 0 160px; min-height: auto; }
   .hero__man {
-    left: 42%;
+    left: 50%;
     height: 90%;
     opacity: 0.55;
   }
@@ -747,9 +747,14 @@ position: absolute;
     grid-template-columns: 1fr;
   }
 
+  .get-started {
+    padding: 60px 0 80px;
+  }
   .get-started__card {
     grid-template-columns: 1fr;
     min-height: auto;
+    transform: translateY(-140px);
+    margin-bottom: -60px;
   }
   .get-started__image { aspect-ratio: 16/10; order: -1; }
 
@@ -757,16 +762,22 @@ position: absolute;
     grid-template-columns: 1fr 1fr;
   }
   .site-footer__social { grid-column: span 2; justify-content: flex-start; }
-}
 
+  .service-card {
+    aspect-ratio: auto;
+    min-height: 260px;
+    padding: 50px 30px 50px;
+    gap: 28px;
+  }
+  .service-card__icon {
+    width: 110px;
+  }
+  .service-card h3 {
+    font-size: 24px;
+    line-height: 1.15;
+  }
 
-/* ===================================================================
-   RESPONSIVE — MOBILE
-   =================================================================== */
-@media (max-width: 720px) {
-  body { font-size: 16px; }
-
-  /* Mobile nav */
+  /* Mobile nav toggle visible on tablet too */
   .nav-toggle { display: inline-flex; }
   .primary-nav {
     position: absolute;
@@ -799,7 +810,53 @@ position: absolute;
     align-self: flex-start;
   }
   .header-inner { position: relative; }
+}
 
+
+
+/* ===================================================================
+   RESPONSIVE — MOBILE
+   =================================================================== */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+
+  /* Mobile nav */
+  /* .nav-toggle { display: inline-flex; }
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--c-white);
+    padding: 18px 24px 24px;
+    z-index: 100;
+    gap: 18px;
+    align-items: stretch;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 18px 28px rgba(0,0,0,0.08);
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .primary-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .primary-nav ul {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .primary-nav .btn--outline-dark {
+    align-self: flex-start;
+  }
+  .header-inner { position: relative; } */
+
+  .overview {
+    margin-top: 20px;
+  }
   /* Hero */
   .hero {
     padding: 70px 0 100px;
@@ -817,7 +874,7 @@ position: absolute;
     width: 90%;
     height: 100%;
     object-fit: contain;
-    object-position: bottom right;
+    object-position: bottom left;
     opacity: 0.7;
     z-index: 0;
   }
@@ -1325,7 +1382,7 @@ position: absolute;
   display: grid;
   grid-template-columns: 205px 1fr;
   align-items: stretch;
-  height: 200px;
+  min-height: 200px;
   overflow: visible;
   position: relative;
   margin-bottom: 7%;
@@ -1356,7 +1413,7 @@ position: absolute;
   pointer-events: none;
 }
 .focus-card__body {
-  padding: 16px 28px 0;
+  padding: 16px 28px 16px;
   display: flex;
   flex-direction: column;
   gap: 92px;
@@ -1390,27 +1447,27 @@ position: absolute;
 /* ---------- About Page Responsive ---------- */
 @media (max-width: 1024px) {
   .about-hero {
-    padding: 60px 0 80px;
+    padding: 60px 0 140px;
     min-height: auto;
     overflow: visible;
   }
   .about-hero__man {
     position: absolute;
     right: 15px;
-    top: 350px;
-    bottom: auto;
+    bottom: -40px;          /* slight overflow at bottom */
+    top: auto;
     left: auto;
     width: 50%;
-    height: 100%;
-    max-height: none;
+    height: auto;
+    max-height: 80%;        /* gives him room to be taller */
     object-fit: contain;
-    object-position: top center;
+    object-position: bottom center;
     opacity: 0.7;
   }
   .about-hero__content { max-width: 60%; }
 
   .our-approach__card {
-    margin-top: 30px;
+    margin-top: -105px;      /* overlaps hero, hides the gap */
     position: relative;
     z-index: 2;
   }
@@ -1423,7 +1480,9 @@ position: absolute;
     padding: 80px 0 100px;
     margin-top: 40px;
   }
-  .our-focus__grid { grid-template-columns: 1fr; 
+  .our-focus__grid { 
+    grid-template-columns: 1fr;
+    max-width: 540px;
   }
 }
 
@@ -1431,21 +1490,6 @@ position: absolute;
   .about-hero {
     padding: 50px 0 80px;
     overflow: visible;
-  }
-  .about-hero__man {
-    position: absolute;
-    right: 0;
-    top: 60px;
-    bottom: auto;
-    left: auto;
-    width: 65%;
-    height: auto;
-    max-height: 520px;
-    object-fit: contain;
-    object-position: top right;
-    opacity: 0.6;
-    z-index: 1;
-    pointer-events: none;
   }
   .about-hero__content { max-width: 100%; }
   .about-hero__content p {
@@ -1989,16 +2033,18 @@ position: absolute;
 
   /* Why Whirr — single column on tablet so cards don't squish */
   .why-whirr { padding: 60px 0 100px; }
-  .why-whirr__grid {
+  .why-whirr__grid,
+  .our-focus__grid {
     max-width: 540px;
     gap: 28px;
   }
-  .reason-card {
+  .reason-card,
+  .focus-card {
     grid-template-columns: 180px 1fr;
     height: 180px;
   }
-  .reason-card__image { width: 180px; height: 172px; }
-  .reason-card__body { gap: 60px; }
+  .reason-card__image, .focus-card__image { width: 180px; height: 172px; }
+  .reason-card__body, .focus-card__body { gap: 60px; }
 
   /* Service rows — stack on tablet (image always on top) */
   .service-row__image {
@@ -2030,6 +2076,10 @@ position: absolute;
    =================================================================== */
 @media (max-width: 768px) {
 
+  .overview {
+    margin-top: -60px;
+    padding-bottom: 60px;
+  }
   /* Hero (homepage) — tighter spacing */
   .hero { 
     padding: 60px 0 80px;
@@ -2064,15 +2114,15 @@ position: absolute;
   .about-hero__title { font-size: clamp(28px, 7vw, 40px); }
   .about-hero__man {
     position: absolute;
-    right: 0;
-    top: 80px;
-    bottom: auto;
+    right: 20px;
+    bottom: 0;          /* anchor to bottom instead of top */
+    top: auto;
     left: auto;
-    width: 60%;
+    width: clamp(55%, 65vw, 75%);
     height: auto;
-    max-height: 600px;
+    max-height: 70%;    /* never taller than 70% of hero */
     object-fit: contain;
-    object-position: top right;
+    object-position: bottom right;
     opacity: 0.6;
     z-index: 1;
     pointer-events: none;
@@ -2099,7 +2149,7 @@ position: absolute;
   /* Our Approach card */
   .our-approach__card {
     padding: 50px 24px 40px;
-    margin-top: 30px;
+    margin-top: -30px;
     margin-left: 16px;
     margin-right: 16px;
     position: relative;
@@ -2168,7 +2218,10 @@ position: absolute;
   .service-row__title { font-size: clamp(26px, 6vw, 38px); }
 
   /* Get Started form */
-  .get-started__card { transform: none; margin-bottom: 0; }
+  .get-started__card { 
+    transform: translateY(-140px); 
+    margin-bottom: -60px; 
+  }
   .get-started { padding: 40px 0 60px; }
   .get-started__form-wrap { padding: 36px 22px; }
 
@@ -2239,7 +2292,7 @@ position: absolute;
    =================================================================== */
 @media (max-width: 480px) {
 
-  .about-hero__man {
+  /* .about-hero__man {
     position: absolute;
     right: 10px;
     top: 350px;
@@ -2253,6 +2306,10 @@ position: absolute;
     opacity: 0.7;
     z-index: 1;
     pointer-events: none;
+  } */
+
+  .overview {
+    margin-top: -30px;
   }
 
   /* Tighter container padding */
@@ -2272,9 +2329,13 @@ position: absolute;
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .service-card { padding: 28px 20px; gap: 20px; }
-  .service-card__icon { width: 60px; }
-  .service-card h3 { font-size: 17px; }
+  .service-card { aspect-ratio: auto;
+    min-height: 260px;
+    padding: 50px 30px 50px;
+    gap: 28px; }
+  .service-card__icon { width: 110px; }
+  .service-card h3 { font-size: 24px;
+    line-height: 1.15; }
   .core-competencies .service-card { padding: 36px 22px; gap: 22px; }
   .core-competencies .service-card__icon { width: 90px; }
   .core-competencies .service-card h3 { font-size: 19px; }
