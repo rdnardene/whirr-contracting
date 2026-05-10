@@ -2004,6 +2004,9 @@ position: absolute;
     aspect-ratio: 16/10;
     order: -1;
   }
+  .why-whirr__outro {
+    margin-bottom: 80px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2016,6 +2019,9 @@ position: absolute;
   .inquiry-note { padding: 40px 0 60px; }
   .inquiry-note__text {
     padding: 40px 24px;
+  }
+  .why-whirr__outro {
+    margin-bottom: 80px;
   }
 }/* ===================================================================
    MOBILE / TABLET POLISH — append to end of styles.css
@@ -2067,7 +2073,7 @@ position: absolute;
 
   /* Tighten section paddings */
   .core-competencies { padding: 60px 0; }
-  .business-focus { padding: 60px 0 140px; }
+  .business-focus { padding: 60px 0 180px; }
   .our-focus { padding: 100px 0 100px; }
 }
 
@@ -2265,7 +2271,7 @@ position: absolute;
   }
 
   /* Business focus mobile padding */
-  .business-focus { padding: 50px 0 60px; }
+  .business-focus { padding: 50px 0 180px; }
 
   /* Contact circles */
   .contact-info { padding: 50px 0 30px; }
@@ -2285,6 +2291,9 @@ position: absolute;
   /* Buttons sized down */
   .btn { padding: 12px 30px; font-size: 13px; }
   .btn--lg { padding: 14px 36px; }
+  .why-whirr__outro {
+    margin-bottom: 80px;
+  }
 }
 
 /* ===================================================================
@@ -2311,7 +2320,9 @@ position: absolute;
   .overview {
     margin-top: -30px;
   }
-
+  .why-whirr__outro {
+    margin-bottom: 80px;
+  }
   /* Tighter container padding */
   .container {
     padding-left: 18px;
